@@ -1,0 +1,48 @@
+/* ==========================================================================
+   SULUR TANAMAN - dekorasi tepi kiri & kanan semua halaman dashboard
+   Lapisan fixed, pointer-events:none, z-index 20 (di bawah sidebar, overlay,
+   modal keypad, dan intro) sehingga tidak mengganggu klik / sistem apa pun.
+   ========================================================================== */
+#vn-layer{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden;opacity:.8;contain:layout paint}
+.vn-side{position:absolute;top:0;bottom:0;width:var(--vn-w,112px);pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 50px),transparent 100%);
+            mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 50px),transparent 100%)}
+.vn-l{left:var(--vn-l,0px);transition:left .3s ease}
+.vn-r{right:var(--vn-r,0px);transform:scaleX(-1)}
+.vn-svg{width:100%;height:100%;display:block;overflow:visible;
+    animation:vnIn 2.4s cubic-bezier(.22,.8,.25,1) both}
+.vn-sw{animation:vnSway 9s ease-in-out infinite alternate}
+
+/* batang: tergambar pelan dari atas ke bawah */
+.vn-stem{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;
+    animation:vnDraw var(--dm,4200ms) cubic-bezier(.4,.1,.3,1) .3s forwards}
+.vn-s0{stroke:#2f6b57;stroke-width:2.4;stroke-opacity:.85}
+.vn-s1{stroke:#3f8f6a;stroke-width:1.6;stroke-opacity:.75}
+
+/* daun, sulur kecil, kuncup */
+.vn-pop,.vn-sway{transform-box:view-box;transform-origin:0 0}
+.vn-pop{animation:vnPop .9s cubic-bezier(.3,1.5,.5,1) var(--d,1s) both}
+.vn-sway{animation:vnLeaf var(--t,4s) ease-in-out var(--sd,0s) infinite alternate}
+.vn-lf{fill-opacity:.82}
+.c0{fill:#2f6b57}.c1{fill:#3f8f6a}.c2{fill:#5fae7e}.c3{fill:#86c98f}
+.vn-mr{fill:none;stroke:#eaf7ee;stroke-opacity:.45;stroke-width:.8;stroke-linecap:round}
+.vn-cu{fill:none;stroke:#3f8f6a;stroke-width:1.2;stroke-linecap:round;stroke-opacity:.8}
+.vn-bd{fill:#fde68a;fill-opacity:.95}
+
+@keyframes vnIn{from{transform:translateX(-105%)}to{transform:none}}
+@keyframes vnDraw{to{stroke-dashoffset:0}}
+@keyframes vnPop{from{transform:scale(0) rotate(-35deg)}to{transform:scale(1) rotate(0)}}
+@keyframes vnLeaf{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes vnSway{from{transform:translateX(-3px)}to{transform:translateX(4px)}}
+
+/* render ulang (resize): tanpa animasi tumbuh, goyangan tetap jalan */
+.vn-nogrow .vn-svg,.vn-nogrow .vn-pop{animation:none}
+.vn-nogrow .vn-stem{animation:none;stroke-dashoffset:0}
+/* tab tidak aktif: jeda animasi agar hemat baterai */
+.vn-paused *{animation-play-state:paused!important}
+
+@media (prefers-reduced-motion:reduce){
+    .vn-svg,.vn-sw,.vn-pop,.vn-sway,.vn-stem{animation:none!important}
+    .vn-stem{stroke-dashoffset:0!important}
+}
+@media print{#vn-layer{display:none}}

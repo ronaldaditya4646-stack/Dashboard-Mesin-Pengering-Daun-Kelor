@@ -1,0 +1,166 @@
+/* ==========================================================================
+   1. CUSTOM SCROLLBAR & BASE SETTINGS
+   ========================================================================== */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cccccc;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1a3634;
+}
+
+html, 
+body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent; /* Hilangkan highlight abu-abu saat sentuh di HP */
+}
+
+/* Offset Scroll agar Judul Tidak Tertutup Header Sticky */
+.page-section {
+    scroll-margin-top: 5rem;
+}
+
+/* ==========================================================================
+   2. SIDEBAR RESPONSIVE & MOBILE DRAWER (ANDROID & IPHONE)
+   ========================================================================== */
+/* Tampilan Mobile & Tablet (< 1024px): Sidebar menjadi Drawer Meluncur */
+@media (max-width: 1023px) {
+    #main-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+        height: 100vh;
+        height: -webkit-fill-available; /* Dukungan penuh viewport browser iPhone */
+        transform: translateX(-100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-left: 0 !important;
+        padding-top: max(1.5rem, env(safe-area-inset-top)); /* Safe Area Notch iPhone */
+    }
+
+    #main-sidebar.active-mobile {
+        transform: translateX(0);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* Tampilan Laptop & Desktop (>= 1024px) */
+@media (min-width: 1024px) {
+    #main-sidebar {
+        position: relative;
+        transform: none !important;
+        transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #main-sidebar.collapsed {
+        margin-left: -16rem;
+    }
+}
+
+/* Active State Menu Sidebar */
+.nav-item.active {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    border-left: 4px solid #fbe6e8;
+}
+
+/* ==========================================================================
+   3. CONTAINER SCROLL UTAMA
+   ========================================================================== */
+#main-scroll-container {
+    position: relative;
+    height: 100vh;
+    height: -webkit-fill-available;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* Momentum Scrolling Mulus untuk iOS */
+}
+
+/* ==========================================================================
+   4. BACKGROUND OVERLAY & GLASSMORPHISM
+   ========================================================================== */
+.leaf-bg-overlay {
+    position: relative;
+}
+
+.leaf-bg-overlay::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('../assets/daun-kelor.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-filter: blur(2px) opacity(0.28) saturate(98%);
+    filter: blur(2px) opacity(0.28) saturate(98%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 20px -2px rgba(26, 54, 52, 0.06);
+}
+
+/* ==========================================================================
+   5. ANIMASI MORPHING & CLICK POPOUT
+   ========================================================================== */
+@keyframes morphSmooth {
+    0% {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.morph-card {
+    opacity: 1;
+}
+
+.animate-morph {
+    animation: morphSmooth 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.click-popout {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.25s ease, 
+                border-color 0.25s ease;
+    cursor: pointer;
+    user-select: none;
+}
+
+.click-popout:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 12px 28px -5px rgba(26, 54, 52, 0.12);
+}
+
+.click-popout:active, 
+.click-popout.is-popped {
+    transform: translateY(-8px) scale(1.025);
+    box-shadow: 0 20px 35px -5px rgba(26, 54, 52, 0.18);
+    border-color: rgba(26, 54, 52, 0.4);
+}
